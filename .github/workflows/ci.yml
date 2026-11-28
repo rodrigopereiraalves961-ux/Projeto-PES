@@ -60,3 +60,32 @@ jobs:
 
       - name: Correr o contentor
         run: docker run --rm harness:ci help
+  
+  template:
+    name: Projeto gerado passa no verify
+    runs-on: ubuntu-24.04
+    needs: verify
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v7
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: harness/pom.xml
+
+      - name: Gerar o jar da harness
+        run: mvn -B -q package -DskipTests
+        working-directory: harness
+
+      # O projeto é gerado fora do repositório, numa pasta temporária vazia.
+      - name: Gerar um projeto com harness new
+        run: java -jar "$GITHUB_WORKSPACE/harness/target/harness.jar" new demo --group pt.ul.fc
+        working-directory: ${{ runner.temp }}
+
+      - name: mvn verify no projeto gerado
+        run: mvn -B verify
+        working-directory: ${{ runner.temp }}/demo
