@@ -14,7 +14,7 @@ public record ProjectSpec(String name, String groupId) {
   /** Minúsculas, algarismos e hífenes, começa por letra. Impede caminhos como "../x". */
   private static final Pattern NAME = Pattern.compile("[a-z][a-z0-9-]{0,49}");
 
-  /** Segmentos separados por pontos, cada um contẽm um identificador Java válido em minúsculas. */
+  /** Segmentos separados por pontos, cada um contém um identificador Java válido em minúsculas. */
   private static final Pattern GROUP_ID = Pattern.compile("[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*");
 
   /**

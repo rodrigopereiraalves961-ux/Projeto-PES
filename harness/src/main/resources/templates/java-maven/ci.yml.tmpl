@@ -52,7 +52,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: docker build
-        run: docker build -t {{projectName}}:ci harness
+        run: docker build -t {{projectName}}:ci .
 
       - name: Correr o contentor
-        run: docker run --rm {{projectName}}:ci help
+        run: docker run --rm {{projectName}}:ci
