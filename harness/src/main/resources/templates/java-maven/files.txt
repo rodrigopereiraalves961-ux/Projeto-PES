@@ -1,0 +1,13 @@
+# Índice do template: <recurso>  <destino no projeto gerado>
+# Os recursos não começam por ponto porque o Maven ignora ficheiros como .gitignore.
+# O destino pode usar marcadores como {{packagePath}}.
+pom.xml.tmpl          pom.xml
+Dockerfile.tmpl       Dockerfile
+dockerignore.tmpl     .dockerignore
+gitignore.tmpl        .gitignore
+ci.yml.tmpl           .github/workflows/ci.yml
+Makefile.tmpl         Makefile
+AGENTS.md.tmpl        AGENTS.md
+README.md.tmpl        README.md
+App.java.tmpl         src/main/java/{{packagePath}}/App.java
+AppTest.java.tmpl     src/test/java/{{packagePath}}/AppTest.java

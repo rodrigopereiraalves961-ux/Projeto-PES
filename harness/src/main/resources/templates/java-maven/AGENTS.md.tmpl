@@ -1,0 +1,29 @@
+# Instruções para agentes
+
+Este ficheiro é lido por agentes de desenvolvimento (Claude, Codex, Cursor, OpenCode, ...).
+
+## Projeto
+
+- Nome: `{{projectName}}`
+- Linguagem: Java 21, build com Maven
+- Package principal: `{{package}}`
+
+## Comandos
+
+| Objetivo | Comando |
+|---|---|
+| Ver todos os comandos | `make` |
+| Verificação completa | `make verify` |
+| Correr a aplicação | `make run ARGS="..."` |
+| Imagem Docker | `make docker` |
+
+## Regras obrigatórias
+
+1. **Antes de dar uma tarefa por concluída, corre `make verify` e confirma `BUILD SUCCESS`.**
+2. O estilo é o Google Java Style (2 espaços, chavetas na mesma linha). O Checkstyle falha o build
+   em qualquer violação.
+3. Classes e métodos públicos têm Javadoc (`/** ... */`).
+4. Código novo tem testes em `src/test/java`. A cobertura de linhas mínima é 80% (JaCoCo).
+5. Não alterar os limites de qualidade (Checkstyle, SpotBugs, JaCoCo) para fazer o build passar.
+6. Não fazer commit diretamente no `main`: usar um branch e um Pull Request.
+7. Mensagens de commit no formato Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, ...).
