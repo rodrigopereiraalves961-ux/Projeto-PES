@@ -7,6 +7,9 @@ import pt.ul.fc.cli.Cli;
 import pt.ul.fc.cli.ExitCode;
 import pt.ul.fc.cli.NewCommand;
 import pt.ul.fc.project.ProjectGenerator;
+import pt.ul.fc.cli.DoctorCommand;
+import pt.ul.fc.doctor.Checks;
+import pt.ul.fc.doctor.ProcessCommandRunner;
 
 /** Ponto de entrada da harness. */
 public final class App {
@@ -22,8 +25,10 @@ public final class App {
    * @return código de saída
    */
   static int run(String[] args, PrintStream out, PrintStream err) {
-    Cli cli = new Cli(List.of(new NewCommand(new ProjectGenerator(), Path.of(""))));
-    return cli.run(List.of(args), out, err);
+      Cli cli = new Cli(List.of(
+        new NewCommand(new ProjectGenerator(), Path.of("")),
+        new DoctorCommand(Checks.defaults(new ProcessCommandRunner()))));
+      return cli.run(List.of(args), out, err);
   }
 
   /**
