@@ -12,6 +12,8 @@ Projeto gerado pela harness.
 make verify     # Checkstyle, testes, cobertura (JaCoCo) e SpotBugs
 make run        # corre a aplicação
 make docker     # constrói a imagem Docker
+make hooks      # instala os hooks de pre-commit (requer o pre-commit: https://pre-commit.com/#install)
+make lint       # corre os hooks em todos os ficheiros
 ```
 
 As regras para agentes de desenvolvimento estão em [AGENTS.md](AGENTS.md).

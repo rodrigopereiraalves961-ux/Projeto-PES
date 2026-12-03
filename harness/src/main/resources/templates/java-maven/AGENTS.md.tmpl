@@ -16,6 +16,8 @@ Este ficheiro é lido por agentes de desenvolvimento (Claude, Codex, Cursor, Ope
 | Verificação completa | `make verify` |
 | Correr a aplicação | `make run ARGS="..."` |
 | Imagem Docker | `make docker` |
+| Instalar os hooks de pre-commit (uma vez) | `make hooks` |
+| Correr os hooks em todos os ficheiros | `make lint` |
 
 ## Regras obrigatórias
 
@@ -27,3 +29,6 @@ Este ficheiro é lido por agentes de desenvolvimento (Claude, Codex, Cursor, Ope
 5. Não alterar os limites de qualidade (Checkstyle, SpotBugs, JaCoCo) para fazer o build passar.
 6. Não fazer commit diretamente no `main`: usar um branch e um Pull Request.
 7. Mensagens de commit no formato Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, ...).
+8. Os hooks de pre-commit (`check-yaml`, `end-of-file-fixer`, `trailing-whitespace`) correm em cada
+   commit. Nunca usar `git commit --no-verify`. Se um hook corrigir ficheiros, o commit é
+   recusado: volta a fazer `git add` desses ficheiros e repete o commit.

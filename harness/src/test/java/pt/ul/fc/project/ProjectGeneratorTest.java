@@ -29,7 +29,7 @@ class ProjectGeneratorTest {
     assertEquals(tmp.resolve("meu-projeto").toAbsolutePath(), root);
     for (String file : new String[] {
         "pom.xml", "Dockerfile", ".dockerignore", ".gitignore", ".github/workflows/ci.yml",
-        "Makefile", "AGENTS.md", "README.md",
+        "Makefile", "AGENTS.md", "README.md", ".pre-commit-config.yaml",
         "src/main/java/pt/ul/fc/meuprojeto/App.java",
         "src/test/java/pt/ul/fc/meuprojeto/AppTest.java"}) {
       assertTrue(Files.isRegularFile(root.resolve(file)), "falta " + file);
@@ -48,6 +48,16 @@ class ProjectGeneratorTest {
     String ci = Files.readString(root.resolve(".github/workflows/ci.yml"));
     assertTrue(ci.contains("${{ github.ref }}"));
     assertFalse(ci.contains("{{projectName}}"));
+  }
+
+  @Test
+  void generatedProjectConfiguresPreCommitHooks() throws IOException {
+    Path root = new ProjectGenerator().generate(spec, tmp);
+
+    String config = Files.readString(root.resolve(".pre-commit-config.yaml"));
+    for (String hook : new String[] {"check-yaml", "end-of-file-fixer", "trailing-whitespace"}) {
+      assertTrue(config.contains("- id: " + hook), "falta o hook " + hook);
+    }
   }
 
   @Test
