@@ -18,6 +18,7 @@ class CheckResultTest {
   }
 
   @Test
+  @SuppressWarnings({"NullAway", "nullness"})
   void rejectsNulls() {
     assertThrows(NullPointerException.class, () -> new CheckResult(null, CheckStatus.OK, "m", ""));
     assertThrows(NullPointerException.class, () -> new CheckResult("x", null, "m", ""));

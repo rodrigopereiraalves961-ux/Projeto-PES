@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import org.jspecify.annotations.Nullable;
 
 /** Implementação real de {@link CommandRunner}, com {@link ProcessBuilder}. */
 public final class ProcessCommandRunner implements CommandRunner {
@@ -47,7 +48,7 @@ public final class ProcessCommandRunner implements CommandRunner {
     }
   }
 
-  private static void deleteQuietly(Path file) {
+  private static void deleteQuietly(@Nullable Path file) {
     if (file == null) {
       return;
     }

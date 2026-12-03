@@ -4,6 +4,8 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # Verifica que os ficheiros XML (pom) têm sintaxe válida.
+      - id: check-xml
       # Verifica que os ficheiros YAML (CI, configurações) têm sintaxe válida.
       - id: check-yaml
       # Garante que cada ficheiro termina com exatamente uma mudança de linha.
@@ -12,3 +14,30 @@ repos:
       # que o Markdown usa como quebra de linha.
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+
+  - repo: local
+    hooks:
+      - id: format-xml-tabs
+        name: Format XML with 1 tab and spacing between blocks
+        entry: >-
+          bash -c 'for f in "$@"; do
+            XMLLINT_INDENT=$'\''\t'\'' xmllint --format "$f" \
+              | perl -0777 -pe "s/(^\t<\/[^>]+>\n)(?=\t<[^\/])/\1\n/gm" > "$f.tmp" \
+              && mv "$f.tmp" "$f";
+          done' --
+        language: system
+        files: \.xml$
+
+      - id: maven-nullaway-and-checkstyle
+        name: Maven Checkstyle + NullAway
+        entry: mvn -f harness/pom.xml test-compile checkstyle:check
+        language: system
+        files: ^harness/(src/.*\.java|pom\.xml)$
+        pass_filenames: false
+
+      - id: maven-checkerframework
+        name: Maven Checker Framework (Nullness + Index)
+        entry: mvn -f harness/pom.xml test-compile -Pcheckerframework
+        language: system
+        files: ^harness/(src/.*\.java|pom\.xml)$
+        pass_filenames: false
