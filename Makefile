@@ -1,6 +1,6 @@
 # Atalhos para os comandos mais usados (para pessoas e para o agente).
 
-.PHONY: help verify build run docker clean
+.PHONY: help verify build run docker hooks lint clean
 
 # Escrever só "make" mostra esta lista.
 .DEFAULT_GOAL := help
@@ -24,6 +24,14 @@ run: build
 ## Constrói a imagem Docker
 docker:
 	docker build -t harness harness
+
+## Instala os hooks de pre-commit neste repositório (requer o pre-commit)
+hooks:
+	pre-commit install
+
+## Corre os hooks de pre-commit em todos os ficheiros
+lint:
+	pre-commit run --all-files
 
 ## Apaga a pasta target
 clean:
