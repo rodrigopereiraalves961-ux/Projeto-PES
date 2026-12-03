@@ -1,0 +1,14 @@
+# Hooks de pre-commit (https://pre-commit.com).
+# Instalar uma vez: make hooks. Correr em todos os ficheiros: make lint.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Verifica que os ficheiros YAML (CI, configurações) têm sintaxe válida.
+      - id: check-yaml
+      # Garante que cada ficheiro termina com exatamente uma mudança de linha.
+      - id: end-of-file-fixer
+      # Remove espaços e tabs no fim das linhas. Em .md mantém os dois espaços
+      # que o Markdown usa como quebra de linha.
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]

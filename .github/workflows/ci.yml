@@ -60,7 +60,7 @@ jobs:
 
       - name: Correr o contentor
         run: docker run --rm harness:ci help
-  
+
   template:
     name: Projeto gerado passa no verify
     runs-on: ubuntu-24.04

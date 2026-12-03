@@ -11,3 +11,5 @@ AGENTS.md.tmpl        AGENTS.md
 README.md.tmpl        README.md
 App.java.tmpl         src/main/java/{{packagePath}}/App.java
 AppTest.java.tmpl     src/test/java/{{packagePath}}/AppTest.java
+gitignore.tmpl        .gitignore
+pre-commit-config.yaml.tmpl  .pre-commit-config.yaml
