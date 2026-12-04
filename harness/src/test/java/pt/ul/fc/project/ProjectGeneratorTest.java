@@ -43,6 +43,8 @@ class ProjectGeneratorTest {
     String pom = Files.readString(root.resolve("pom.xml"));
     assertTrue(pom.contains("<artifactId>meu-projeto</artifactId>"));
     assertTrue(pom.contains("<mainClass>pt.ul.fc.meuprojeto.App</mainClass>"));
+    assertTrue(pom.contains("AnnotatedPackages=pt.ul.fc.meuprojeto</arg>"));
+    assertTrue(pom.contains("<id>checkerframework</id>"));
     String app = Files.readString(root.resolve("src/main/java/pt/ul/fc/meuprojeto/App.java"));
     assertTrue(app.startsWith("package pt.ul.fc.meuprojeto;"));
     String ci = Files.readString(root.resolve(".github/workflows/ci.yml"));
