@@ -13,7 +13,7 @@ O enunciado está em [`docs/enunciado.md`](docs/enunciado.md).
 
 | Comando | O que faz |
 |---|---|
-| `harness new <nome> [--group <groupId>]` | Cria um projeto Java/Maven pronto a usar: `pom.xml` com testes e qualidade, `Dockerfile`, CI no GitHub Actions, `Makefile`, pre-commit, `AGENTS.md` e `README.md` |
+| `harness new <nome> [--group <groupId>]` | Cria um projeto Java/Maven pronto a usar: `pom.xml` com testes, qualidade e NullAway, `Dockerfile`, CI no GitHub Actions, `Makefile`, pre-commit, `AGENTS.md` e `README.md` |
 | `harness doctor [--json]` | Verifica se Java 21, Maven, Git, Docker e Make estão instalados e diz como resolver o que falta. Com `--json`, a resposta é lida por agentes |
 | `harness help` | Mostra os comandos disponíveis |
 
@@ -24,7 +24,7 @@ Códigos de saída: `0` sucesso, `1` falha, `2` uso incorreto.
 - Java 21 (por exemplo [Eclipse Temurin](https://adoptium.net/))
 - Maven 3.9 ou superior
 - Git
-- Opcionais: Docker (imagem e contentor), Make (atalhos), [pre-commit](https://pre-commit.com/) (hooks)
+- Opcionais: Docker (imagem e contentor), Make (atalhos), [pre-commit](https://pre-commit.com/) com `xmllint` e `perl` (hooks)
 
 ## Instalação
 
@@ -101,15 +101,15 @@ O projeto `loja` fica com a classe `pt.ul.fc.loja.App`, o respetivo teste e pass
 
 ### Qualidade
 
-O `mvn verify` falha se alguma destas regras não for cumprida:
-
 | Ferramenta | Regra |
 |---|---|
 | Checkstyle | Google Java Style, qualquer violação falha o build (código e testes) |
+| NullAway (Error Prone) | Na compilação: nenhum possível `NullPointerException` no código `pt.ul.fc` |
 | JUnit 6 | Todos os testes passam |
 | JaCoCo | Cobertura de linhas de pelo menos 80% |
 | SpotBugs | Nenhum bug encontrado (esforço máximo, limiar baixo) |
-| pre-commit | Ficheiros YAML válidos, sem espaços no fim das linhas, mudança de linha no fim |
+| pre-commit | YAML e XML válidos, XML formatado com TABs, sem espaços no fim das linhas, mudança de linha no fim; Checkstyle e NullAway antes de cada commit com código Java |
+| Checker Framework | Só no pre-commit (`mvn test-compile -Pcheckerframework`): **informativo**, mostra avisos mas não falha (ver [ADR-007](docs/adr/007-nullaway-e-checker-framework.md)) |
 
 ### Processo
 

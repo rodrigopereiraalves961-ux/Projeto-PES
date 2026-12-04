@@ -222,7 +222,7 @@ ordem:
 | Fase | Ferramenta | Falha se |
 |---|---|---|
 | `validate` | Checkstyle (Google Java Style) | houver qualquer violação, no código ou nos testes |
-| `compile` | javac (Java 21) | não compilar |
+| `compile` | javac (Java 21) + NullAway (Error Prone) | não compilar, ou houver um possível `null` não tratado |
 | `test` | JUnit 6 + agente do JaCoCo | algum teste falhar |
 | `package` | maven-jar-plugin | (gera `harness.jar` com `Main-Class: pt.ul.fc.App`) |
 | `verify` | JaCoCo `check` | a cobertura de linhas for inferior a 80% |
@@ -268,8 +268,9 @@ flowchart LR
 - **`release.yml`** corre quando é enviada uma tag `vX.Y.Z`: volta a correr `mvn verify` e publica
   uma Release com o jar. Só ele tem permissão para escrever no repositório.
 - **O `main` está protegido:** só aceita alterações por PR com os três checks verdes.
-- **O pre-commit** apanha problemas simples (YAML inválido, espaços no fim das linhas, falta da
-  mudança de linha no fim) antes do commit.
+- **O pre-commit** apanha problemas simples (YAML e XML inválidos, espaços no fim das linhas, falta
+  da mudança de linha no fim), formata o XML e, se o commit tiver código Java, corre o Checkstyle, o
+  NullAway e o Checker Framework (informativo).
 
 ## Apoio a agentes
 

@@ -33,6 +33,8 @@ que o ambiente tem tudo. O campo `ok` diz se está pronto e cada `hint` diz como
 | Verificação completa (igual ao CI) | `make verify` |
 | Correr a harness | `make run ARGS="new demo"` ou `make run ARGS=doctor` |
 | Imagem Docker | `make docker` |
+| Instalar os hooks de pre-commit (uma vez) | `make hooks` |
+| Correr os hooks em todos os ficheiros | `make lint` |
 
 ## Regras obrigatórias
 
@@ -41,7 +43,7 @@ que o ambiente tem tudo. O campo `ok` diz se está pronto e cada `hint` diz como
    Checkstyle falha o build em qualquer violação.
 3. Classes e métodos públicos têm Javadoc (`/** ... */`), com a primeira frase em maiúscula.
 4. Código novo tem testes. A cobertura de linhas mínima é 80% (JaCoCo).
-5. **Não alterar os limites de qualidade (Checkstyle, SpotBugs, JaCoCo) para fazer o build passar.**
+5. **Não alterar os limites de qualidade (Checkstyle, SpotBugs, JaCoCo, NullAway) para fazer o build passar.**
 6. Não acrescentar dependências de runtime: a harness corre só com o Java. Uma exceção exige um ADR
    em `docs/adr/`.
 7. Os comandos recebem `PrintStream out/err` e dependências pelo construtor; não usar
@@ -52,3 +54,8 @@ que o ambiente tem tudo. O campo `ok` diz se está pronto e cada `hint` diz como
     Os recursos do template não começam por ponto; o destino é indicado em `files.txt`.
 11. Não fazer commit diretamente no `main`: usar um branch e um Pull Request.
 12. Mensagens de commit no formato Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, ...).
+13. O NullAway falha a compilação se um valor puder ser `null` sem estar anotado. Marca com
+    `@Nullable` (de `org.jspecify.annotations`) o que pode mesmo ser `null`; não uses
+    `@SuppressWarnings("NullAway")` fora dos testes.
+14. Os hooks de pre-commit correm em cada commit. Nunca usar `git commit --no-verify`. Se um hook
+    corrigir ficheiros, o commit é recusado: faz `git add` desses ficheiros e repete o commit.
