@@ -15,7 +15,7 @@ verify:
 
 ## Gera o harness.jar sem correr os testes
 build:
-	cd harness && mvn -B -q package -DskipTests
+	cd harness && mvn -B -q clean package -DskipTests
 
 ## Corre a harness (ex.: make run ARGS=help)
 run: build
