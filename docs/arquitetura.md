@@ -243,6 +243,11 @@ O `harness/Dockerfile` tem duas fases (*multi-stage*):
 
 As versões das imagens estão fixas para o build ser reprodutível.
 
+Para o **desenvolvimento** há um segundo contentor, o Dev Container (`.devcontainer/`). Parte da
+mesma imagem da fase de build, acrescenta `git`, `make`, `xmllint`, `perl` e `pre-commit` e corre
+com o utilizador `ubuntu`. O VS Code abre o projeto lá dentro, por isso o editor e os agentes
+lançados no seu terminal só veem a pasta do projeto ([ADR-008](adr/008-dev-container.md)).
+
 ## CI/CD e processo
 
 ```mermaid

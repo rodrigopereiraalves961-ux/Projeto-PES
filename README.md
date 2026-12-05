@@ -52,6 +52,12 @@ make docker
 docker run --rm harness help
 ```
 
+**Opção 4: Dev Container** (ambiente de desenvolvimento isolado, recomendado para agentes). Com o
+Docker e a extensão "Dev Containers" do VS Code, abre o repositório e escolhe
+**"Dev Containers: Reopen in Container"** (`Ctrl+Shift+P`). O editor, o terminal e os agentes
+lançados nele correm dentro de um contentor com Java 21, Maven, Git e pre-commit, e só veem a pasta
+do projeto. Ver o [ADR-008](docs/adr/008-dev-container.md).
+
 ## Utilização
 
 ### Verificar o ambiente
@@ -130,6 +136,7 @@ O projeto `loja` fica com a classe `pt.ul.fc.loja.App`, o respetivo teste e pass
 O [`AGENTS.md`](AGENTS.md) tem a estrutura, os comandos e as regras para agentes de desenvolvimento.
 O [`CLAUDE.md`](CLAUDE.md) importa-o, para haver uma só fonte de verdade. Os projetos criados com
 `harness new` trazem o seu próprio `AGENTS.md`.
+Para isolar o agente do resto do computador, corre-o no terminal do Dev Container (`.devcontainer/`).
 
 ## Estrutura
 
