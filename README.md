@@ -145,6 +145,7 @@ Para isolar o agente do resto do computador, corre-o no terminal do Dev Containe
 ├── AGENTS.md, CLAUDE.md        instruções para agentes
 ├── Makefile                    atalhos
 ├── .pre-commit-config.yaml     hooks de pre-commit
+├── .devcontainer/              ambiente de desenvolvimento isolado (Dev Container)
 ├── .github/workflows/          CI (ci.yml) e release (release.yml)
 ├── docs/                       enunciado, arquitetura, limitações e decisões (ADRs)
 └── harness/
