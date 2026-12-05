@@ -1,0 +1,15 @@
+{
+  // Ambiente de desenvolvimento isolado para pessoas e agentes (ver docs/adr/008-dev-container.md).
+  "name": "Projeto-PES",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu",
+  // Corre uma vez, quando o contentor é criado: instala os hooks e gera o harness.jar.
+  "postCreateCommand": "make hooks && make build",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"]
+    }
+  }
+}
