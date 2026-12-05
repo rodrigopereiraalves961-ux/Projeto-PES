@@ -15,3 +15,4 @@ Uma decisão aceite não se apaga: se mudar, escreve-se um ADR novo que a substi
 | [005](005-doctor-e-json.md) | `doctor` com FAIL/WARN e saída JSON estável para agentes | Aceite |
 | [006](006-ferramentas-de-qualidade.md) | Checkstyle, SpotBugs e JaCoCo a falhar o build | Aceite |
 | [007](007-nullaway-e-checker-framework.md) | NullAway no build e Checker Framework informativo | Aceite |
+| [008](008-dev-container.md) | Dev Container para isolar o desenvolvimento (pessoas e agentes) | Aceite |

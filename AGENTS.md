@@ -24,6 +24,8 @@ desenvolvimento (`harness doctor`).
 
 Corre `java -jar harness/target/harness.jar doctor --json` (depois de `make build`) para confirmar
 que o ambiente tem tudo. O campo `ok` diz se está pronto e cada `hint` diz como resolver o que falta.
+Se possível, trabalha dentro do Dev Container (`.devcontainer/`): tem todas as ferramentas e isola o
+resto do computador.
 
 ## Comandos
 
